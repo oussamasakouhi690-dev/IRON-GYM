@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON GYM | Training Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f2f0e9;
+  color: #171916;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+:root {
+  --green: #c8f169;
+  --black: #111410;
+}
+
+.topline {
+  background: var(--green);
+  padding: 10px 6%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+header {
+  background: var(--black);
+  color: white;
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav a {
+  font-size: 11px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.nav a:hover {
+  color: var(--green);
+}
+
+.nav-btn {
+  background: var(--green);
+  color: black;
+  padding: 14px 20px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hero {
+  min-height: 650px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85") center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.eyebrow {
+  color: #84915f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1,
+.section h2,
+.contact h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(55px, 8vw, 100px);
+  font-weight: 900;
+  line-height: .95;
+}
+
+.hero h1 span,
+.section h2 span,
+.contact h2 span {
+  color: var(--green);
+}
+
+.hero-description {
+  max-width: 430px;
+  color: #ccc;
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 25px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 17px 23px;
+  background: var(--green);
+  color: #111;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--green);
+  padding: 35px 8%;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stats strong {
+  font: 900 45px 'Barlow Condensed';
+}
+
+.stats span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.section {
+  padding: 100px 8%;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.about-content > p:not(.eyebrow) {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 20px 0;
+}
+
+.about-content ul,
+.plan ul {
+  list-style: none;
+  margin: 20px 0;
+}
+
+.about-content li,
+.plan li {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.about-content li::before,
+.plan li::before {
+  content: "↗ ";
+  color: #8ba944;
+}
+
+.dark-btn {
+  background: var(--black);
+  color: white;
+}
+
+.gallery {
+  background: var(--black);
+  color: white;
+}
+
+.section-title {
+  margin-bottom: 40px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 190px;
+  gap: 12px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: .4s;
+}
+
+.gallery-grid img:hover {
+  filter: grayscale(0);
+  transform: scale(1.02);
+}
+
+.gallery-grid img:nth-child(1),
+.gallery-grid img:nth-child(6) {
+  grid-column: span 2;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.coach {
+  background: white;
+  padding-bottom: 20px;
+}
+
+.coach img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.coach h3 {
+  font: 800 24px 'Barlow Condensed';
+  margin: 15px 12px 5px;
+}
+
+.coach p {
+  font-size: 10px;
+  color: #777;
+  margin: 0 12px;
+}
+
+.plans {
+  background: #e5e5db;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.plan {
+  background: white;
+  padding: 35px 25px;
+  border: 1px solid #ddd;
+}
+
+.plan > p {
+  color: #84915f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.plan h3 {
+  font: 900 42px 'Barlow Condensed';
+  margin: 20px 0;
+}
+
+.plan h2 {
+  font: 900 38px 'Barlow Condensed';
+}
+
+.plan h2 small {
+  font: 700 10px Inter;
+}
+
+.plan a {
+  display: block;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  margin-top: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.featured {
+  background: var(--black);
+  color: white;
+}
+
+.featured li {
+  border-color: #444;
+  color: #ccc;
+}
+
+.featured a {
+  border-color: #444;
+}
+
+.contact {
+  background: var(--black);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-links a {
+  padding: 22px 0;
+  border-bottom: 1px solid #444;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-links a:hover {
+  color: var(--green);
+}
+
+footer {
+  background: #080a08;
+  color: white;
+  padding: 30px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  font-size: 10px;
+  color: #aaa;
+}
+
+@media(max-width: 900px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .coach-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 20px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--black);
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 12px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 7%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .about,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image img {
+    height: 320px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 145px;
+  }
+
+  .coach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coach img {
+    height: 190px;
+  }
+
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 70px 6%;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="topline">
+  <span>IRON GYM</span>
+  <span>NO EXCUSES. JUST RESULTS.</span>
+</div>
+
+<header>
+  <a href="#home" class="logo">IRON<span>GYM</span></a>
+
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+
+  <nav class="nav">
+    <a href="#home">Accueil</a>
+    <a href="#about">Le club</a>
+    <a href="#gallery">Galerie</a>
+    <a href="#coaches">Coachs</a>
+    <a href="#plans">Abonnements</a>
+    <a href="#contact" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">YOUR BODY. YOUR RULES.</p>
+    <h1>BUILD YOUR<br><span>STRONGEST</span> SELF.</h1>
+    <p class="hero-description">
+      Un espace. Une équipe. Un objectif :
+      dépasser vos limites et construire votre force.
+    </p>
+    <a href="#plans" class="btn">Découvrir nos offres ↗</a>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>01</strong><span>YOUR ENERGY</span></div>
+  <div><strong>05</strong><span>PRO COACHES</span></div>
+  <div><strong>08</strong><span>GYM MOMENTS</span></div>
+  <div><strong>100%</strong><span>YOUR PROGRESS</span></div>
+</section>
+
+<section class="about section" id="about">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="Gym">
+  </div>
+
+  <div class="about-content">
+    <p class="eyebrow">WELCOME TO IRON GYM</p>
+    <h2>MORE THAN<br><span>A GYM.</span></h2>
+    <p>
+      IRON GYM est un espace dédié à la musculation,
+      au fitness et à la performance.
+      Notre objectif est de vous accompagner
+      dans chaque étape de votre progression.
+    </p>
+
+    <ul>
+      <li>Équipements professionnels</li>
+      <li>Coaching personnalisé</li>
+      <li>Ambiance motivante</li>
+    </ul>
+
+    <a href="#contact" class="btn dark-btn">Rejoindre le club ↗</a>
+  </div>
+</section>
+
+<section class="gallery section" id="gallery">
+  <div class="section-title">
+    <p class="eyebrow">THE IRON EXPERIENCE</p>
+    <h2>INSIDE THE <span>GYM.</span></h2>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85" alt="Gym 1">
+    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" alt="Gym 2">
+    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=85" alt="Gym 3">
+    <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=85" alt="Gym 4">
+    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85" alt="Gym 5">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Gym 6">
+    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=85" alt="Gym 7">
+    <img src="https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=800&q=85" alt="Gym 8">
+  </div>
+</section>
+
+<section class="coaches section" id="coaches">
+  <div class="section-title">
+    <p class="eyebrow">MEET THE TEAM</p>
+    <h2>OUR <span>COACHES.</span></h2>
+  </div>
+
+  <div class="coach-grid">
+    <article class="coach">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=85" alt="Coach 1">
+      <h3>Coach Name</h3><p>Musculation & Force</p>
+    </article>
+    <article class="coach">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=85" alt="Coach 2">
+      <h3>Coach Name</h3><p>Fitness & Cardio</p>
+    </article>
+    <article class="coach">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85" alt="Coach 3">
+      <h3>Coach Name</h3><p>Préparation physique</p>
+    </article>
+    <article class="coach">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85" alt="Coach 4">
+      <h3>Coach Name</h3><p>Coaching individuel</p>
+    </article>
+    <article class="coach">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85" alt="Coach 5">
+      <h3>Coach Name</h3><p>Condition physique</p>
+    </article>
+  </div>
+</section>
+
+<section class="plans section" id="plans">
+  <div class="section-title">
+    <p class="eyebrow">CHOOSE YOUR PLAN</p>
+    <h2>YOUR <span>MEMBERSHIP.</span></h2>
+  </div>
+
+  <div class="plan-grid">
+    <article class="plan">
+      <p>01 / START</p>
+      <h3>STARTER</h3>
+      <h2>XX <small>DT / MOIS</small></h2>
+      <ul>
+        <li>Accès à la salle</li>
+        <li>Équipements musculation</li>
+        <li>Vestiaires</li>
+      </ul>
+      <a href="#contact">Choisir cette formule ↗</a>
+    </article>
+
+    <article class="plan featured">
+      <p>02 / PROGRESS</p>
+      <h3>PRO</h3>
+      <h2>XX <small>DT / MOIS</small></h2>
+      <ul>
+        <li>Accès à la salle</li>
+        <li>Suivi de progression</li>
+        <li>Conseils d'un coach</li>
+      </ul>
+      <a href="#contact">Choisir cette formule ↗</a>
+    </article>
+
+    <article class="plan">
+      <p>03 / ELITE</p>
+      <h3>ELITE</h3>
+      <h2>XX <small>DT / MOIS</small></h2>
+      <ul>
+        <li>Accès à la salle</li>
+        <li>Coaching personnalisé</li>
+        <li>Suivi prioritaire</li>
+      </ul>
+      <a href="#contact">Choisir cette formule ↗</a>
+    </article>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div>
+    <p class="eyebrow">LET'S GET STRONGER</p>
+    <h2>READY TO<br><span>START?</span></h2>
+    <p>Contactez-nous et commencez votre transformation.</p>
+    <a class="btn" href="https://wa.me/21600000000">WhatsApp ↗</a>
+  </div>
+
+  <div class="contact-links">
+    <a href="https://instagram.com/">INSTAGRAM — @iron_gym ↗</a>
+    <a href="https://facebook.com/">FACEBOOK — IRON GYM ↗</a>
+    <a href="mailto:contact@irongym.tn">EMAIL — contact@irongym.tn ↗</a>
+    <a href="https://wa.me/21600000000">WHATSAPP — +216 00 000 000 ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#home" class="logo">IRON<span>GYM</span></a>
+  <p>© <span id="year"></span> IRON GYM. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+});
+
+const links = document.querySelectorAll(".nav a");
+
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("open");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+</body>
+</html>
